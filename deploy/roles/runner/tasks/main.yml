@@ -40,7 +40,7 @@
 
 - name: Installer les bibliotheques dont le runner a besoin
   ansible.builtin.apt:
-    name: [libicu72, libkrb5-3, liblttng-ust1, libssl3, zlib1g]
+    name: "{{ runner_packages[ansible_facts['distribution_major_version']] }}"
     state: present
     install_recommends: false
     update_cache: true

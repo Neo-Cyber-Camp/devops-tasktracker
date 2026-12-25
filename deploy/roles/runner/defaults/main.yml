@@ -5,3 +5,8 @@ runner_user: runner
 runner_dir: /opt/actions-runner
 runner_name: "range-{{ inventory_hostname }}"
 runner_labels: range
+# Bibliotheques du runner par version de Debian : le nom de libicu suit sa version,
+# et Debian 13 a renomme deux paquets (suffixe t64).
+runner_packages:
+  "12": [libicu72, libkrb5-3, liblttng-ust1, libssl3, zlib1g]
+  "13": [libicu76, libkrb5-3, liblttng-ust1t64, libssl3t64, zlib1g]
